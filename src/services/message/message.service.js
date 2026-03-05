@@ -14,7 +14,7 @@ class MessageService {
   }
   static async deleteMessage(id){
     const deletedMessage = await Message.findByIdAndDelete(id);
-    return deletedMessage;
+    return deletedMessage
   }
 }
 export default MessageService;
