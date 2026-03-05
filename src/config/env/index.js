@@ -7,6 +7,9 @@ const _config = {
   databaseUrl: process.env.MONGODB_URI,
   frontendUrl: process.env.FRONTEND_URL,
   adminUrl: process.env.ADMIN_URL,
+  cloudinaryCloudName: process.env.CLOUDINARY_CLOUD_NAME,
+  cloudinaryApiKey: process.env.CLOUDINARY_API_KEY,
+  cloudinaryApiSecret: process.env.CLOUDINARY_API_SECRET,
 };
 
 const config = {
