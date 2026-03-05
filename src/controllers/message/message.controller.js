@@ -1,24 +1,19 @@
 import { asyncHandler } from '../../middlewares/catchAsyncErrors.js';
 import ErrorHandler from '../../middlewares/error.js';
 import { MessageService } from '../../services/index.js';
+import { StatusCodes } from "http-status-codes";
 
 class MessageController {
   static sendMessage = asyncHandler(async (req, res, next) => {
     const { senderName, subject, message } = req.body;
     if (!senderName || !subject || !message) {
-      return next(new ErrorHandler('All fields are required', 400));
+      return next(new ErrorHandler('All fields are required', StatusCodes.BAD_REQUEST));
     }
     const newMessage = await MessageService.createMessage(req.body);
-    res.status(201).json({
+    res.status(StatusCodes.CREATED).json({
       success: true,
       message: 'Message sent successfully',
-      data: {
-        id: newMessage._id,
-        senderName: newMessage.senderName,
-        subject: newMessage.subject,
-        message: newMessage.message,
-        createdAt: newMessage.createdAt,
-      },
+      data: newMessage,
     });
   });
   static getAllMessages = asyncHandler(async (req, res, next) => {
@@ -27,7 +22,7 @@ class MessageController {
 
     const result = await MessageService.getAllMessages(page, limit);
 
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       success: true,
       message: 'Messages retrieved successfully',
       pagination: {
@@ -36,22 +31,16 @@ class MessageController {
         limit,
         totalPages: Math.ceil(result.total / limit),
       },
-      data: result.messages.map((msg) => ({
-        id: msg._id,
-        senderName: msg.senderName,
-        subject: msg.subject,
-        message: msg.message,
-        createdAt: msg.createdAt,
-      })),
+      data: result,
     });
   });
   static deleteMessage = asyncHandler(async (req, res, next) => {
     const { id } = req.params;
     const deletedMessage = await MessageService.deleteMessage(id);
     if (!deletedMessage) {
-      return next(new ErrorHandler('Message not found', 404));
+      return next(new ErrorHandler('Message not found', StatusCodes.NOT_FOUND));
     }
-    res.status(200).json({
+    res.status(StatusCodes.OK).json({
       success: true,
       message: 'Message deleted successfully',
     });
