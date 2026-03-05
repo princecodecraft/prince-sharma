@@ -2,11 +2,14 @@ import 'dotenv/config';
 import { logger } from '../../utils/logger.js';
 
 const _config = {
-  port: process.env.PORT,
+  port: process.env.PORT || 8080,
+  mode: process.env.NODE_ENV || 'development',
   databaseUrl: process.env.MONGODB_URI,
+  frontendUrl: process.env.FRONTEND_URL,
+  adminUrl: process.env.ADMIN_URL,
 };
 
-export const config = {
+const config = {
   get(key) {
     const value = _config[key];
     if (!value) {
@@ -17,3 +20,5 @@ export const config = {
     return value;
   },
 };
+
+export default config;
